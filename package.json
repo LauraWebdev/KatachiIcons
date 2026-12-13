@@ -1,6 +1,6 @@
 {
   "name": "katachiicons",
-  "version": "4.8.0",
+  "version": "1.0.0",
   "description": "KatachiIcons is a set of open source neutral style system symbols elaborately crafted for designers and developers, based on Remix Icon. All of the icons are free to use for both personal and commercial projects.",
   "homepage": "https://github.com/LauraWebdev/KatachiIcons",
   "keywords": [
@@ -23,7 +23,6 @@
   },
   "bugs": "https://github.com/LauraWebdev/KatachiIcons/issues",
   "contributors": [
-    "Wendy Gao <wendygaoyuan@163.com>",
-    "Jimmy Cheung <jimmy@remixdesign.cn>"
+    "Laura Sofia Heimann"
   ]
 }
