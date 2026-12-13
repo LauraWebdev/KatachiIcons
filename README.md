@@ -6,6 +6,39 @@ KatachiIcons is a set of open-source neutral-style system symbols for designers 
 
 ## Usage
 
+Browse and search all icons at [laurawebdev.github.io/KatachiIcons](https://laurawebdev.github.io/KatachiIcons/).
+
+### Webfont via CDN
+
+Every release is published to the CDN under its version number. Link the stylesheet and use the `ki-` classes:
+
+```html
+<link rel="stylesheet" href="https://laurawebdev.github.io/KatachiIcons/cdn/1.0.0/katachiicons.css">
+
+<i class="ki-admin-line"></i>
+```
+
+Replace `1.0.0` with `latest` to always get the newest release. A pinned version is safer for production, since `latest` can change without notice.
+
+### npm via GitHub Packages
+
+KatachiIcons is published to the GitHub npm registry as `@laurawebdev/katachiicons`. GitHub requires a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages) with the `read:packages` scope, even for public packages. Add this to your project's `.npmrc`:
+
+```
+@laurawebdev:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+Then install it and import the stylesheet:
+
+```sh
+npm install @laurawebdev/katachiicons
+```
+
+```js
+import '@laurawebdev/katachiicons/fonts/katachiicons.css';
+```
+
 ### SVG Sprite Usage
 
 Download the [`katachiicons.symbol.svg`](./fonts/katachiicons.symbol.svg) file into your project directory, then use icons with the `<use>` element, such as:
@@ -39,6 +72,17 @@ If there is no suitable icon for your usage scenario, you can create an [issue](
 ### Icon Search Keywords
 
 We use the [`tags.json`](./tags.json) file to manage the search keywords of the icons. But at the moment, we don't have a good automatic method to complete the keywords for each icon. So we hope you can help us to improve the `tags.json` file by creating [issues](https://github.com/LauraWebdev/KatachiIcons/issues) or a pull request for the tags.json file. Especially when one of our icons matches your scene but you don't find the icon with your keywords.
+
+## Releasing
+
+Create a branch named `release/<version>` from `master`, for example `release/1.1.0`, and push it. The [release workflow](./.github/workflows/release.yml) then:
+
+1. Sets the version in `package.json` and the font file headers, and commits that to the release branch.
+2. Copies the font files to the CDN at `cdn/<version>/` on the `gh-pages` branch. If it is the newest stable version, it also updates `cdn/latest/` and the icon listing on the website.
+3. Creates the GitHub release `v<version>` with the font bundle `katachiicons.zip`.
+4. Publishes `@laurawebdev/katachiicons` to GitHub Packages.
+
+Versions with a suffix, such as `release/2.0.0-beta.1`, become prereleases. They are published under the npm tag `next` and never replace `latest`.
 
 ## License
 
