@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="no"?>
     <!--
- Remix Icon v4.8.0
- https://remixicon.com
- https://github.com/Remix-Design/RemixIcon
+ KatachiIcons v4.8.0
+ https://github.com/LauraWebdev/KatachiIcons
+ Based on Remix Icon v4.8.0 (https://github.com/Remix-Design/RemixIcon)
 
  Copyright RemixIcon.com
  Released under the Apache License Version 2.0
@@ -12,8 +12,8 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" >
 <svg xmlns="http://www.w3.org/2000/svg">
 <defs>
-  <font id="remixicon" horiz-adv-x="1200">
-    <font-face font-family="remixicon"
+  <font id="katachiicons" horiz-adv-x="1200">
+    <font-face font-family="katachiicons"
       units-per-em="1200" ascent="1020"
       descent="180" />
     <missing-glyph horiz-adv-x="0" />

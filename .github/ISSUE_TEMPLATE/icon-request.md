@@ -1,9 +1,9 @@
 ---
 name: Icon request
-about: Suggest a new icon for Remix Icons
+about: Suggest a new icon for KatachiIcons
 title: ''
 labels: ''
-assignees: xiaochunjimmy
+assignees: ''
 
 ---
 

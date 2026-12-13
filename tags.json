@@ -1,5 +1,5 @@
 {
-    "_comment": "We improve the search experience of our website by impoving 'tags.json' file. Feel free to create issue or pull request to help us improve this file. You can also email us <jimmy@remixdesign.cn> to share your idea.",
+    "_comment": "We improve the icon search experience by improving the 'tags.json' file. Feel free to create an issue or pull request at https://github.com/LauraWebdev/KatachiIcons to help us improve this file.",
     "Arrows": {
         "arrow-left-up": "corner,direction,navigation,左上,方向,导航",
         "arrow-up": "send,direction,navigation,upload,箭头,向上,发送,方向,导航,上传",
