@@ -1,0 +1,74 @@
+:root {
+  --accent-bg: #3584e4;
+  --accent-fg: #ffffff;
+  --accent: #0461be;
+  --destructive: #c01c28;
+  --destructive-bg: #e01b24;
+  --window-bg: #fafafb;
+  --window-fg: rgb(0 0 6 / 80%);
+  --view-bg: #ffffff;
+  --headerbar-bg: #ffffff;
+  --headerbar-shade: rgb(0 0 6 / 12%);
+  --sidebar-bg: #ebebed;
+  --sidebar-shade: rgb(0 0 6 / 7%);
+  --card-bg: #ffffff;
+  --card-shade: rgb(0 0 6 / 7%);
+  --dialog-bg: #fafafb;
+  --popover-bg: #ffffff;
+  --osd-bg: rgb(0 0 0 / 70%);
+  --toast-bg: #353538;
+  --scrim: rgb(0 0 6 / 32%);
+  --hover: rgb(0 0 6 / 7%);
+  --active: rgb(0 0 6 / 16%);
+  --button: rgb(0 0 6 / 10%);
+  --button-hover: rgb(0 0 6 / 15%);
+  --button-active: rgb(0 0 6 / 30%);
+  --border: rgb(0 0 6 / 15%);
+  --focus: rgb(53 132 228 / 50%);
+  --tile-selected: rgb(53 132 228 / 15%);
+  --checker: rgb(0 0 6 / 4%);
+
+  --font: "Adwaita Sans", Cantarell, Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Adwaita Mono", "Source Code Pro", "Cascadia Mono", ui-monospace, monospace;
+  --radius-button: 6px;
+  --radius-card: 12px;
+  --radius-dialog: 15px;
+  --shadow-card: 0 0 0 1px rgb(0 0 6 / 3%), 0 1px 3px 1px rgb(0 0 6 / 7%), 0 2px 6px 2px rgb(0 0 6 / 3%);
+  --shadow-popover: 0 1px 5px 1px rgb(0 0 6 / 9%), 0 2px 14px 3px rgb(0 0 6 / 5%);
+  --shadow-dialog: 0 4px 12px 3px rgb(0 0 6 / 15%), 0 0 0 1px rgb(0 0 6 / 5%);
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #81d0ff;
+    --destructive: #ff938c;
+    --destructive-bg: #c01c28;
+    --window-bg: #222226;
+    --window-fg: #ffffff;
+    --view-bg: #1d1d20;
+    --headerbar-bg: #2e2e32;
+    --headerbar-shade: rgb(0 0 6 / 36%);
+    --sidebar-bg: #2e2e32;
+    --sidebar-shade: rgb(0 0 6 / 25%);
+    --card-bg: rgb(255 255 255 / 8%);
+    --card-shade: rgb(0 0 6 / 36%);
+    --dialog-bg: #36363a;
+    --popover-bg: #36363a;
+    --toast-bg: #49494e;
+    --scrim: rgb(0 0 6 / 55%);
+    --hover: rgb(255 255 255 / 7%);
+    --active: rgb(255 255 255 / 16%);
+    --button: rgb(255 255 255 / 10%);
+    --button-hover: rgb(255 255 255 / 15%);
+    --button-active: rgb(255 255 255 / 30%);
+    --border: rgb(255 255 255 / 15%);
+    --tile-selected: rgb(53 132 228 / 30%);
+    --checker: rgb(255 255 255 / 4%);
+    --shadow-card: 0 0 0 1px rgb(0 0 6 / 9%), 0 1px 3px 1px rgb(0 0 6 / 15%), 0 2px 6px 2px rgb(0 0 6 / 6%);
+    --shadow-popover: 0 0 0 1px rgb(0 0 6 / 30%), 0 2px 14px 3px rgb(0 0 6 / 25%);
+    --shadow-dialog: 0 4px 12px 3px rgb(0 0 6 / 40%), 0 0 0 1px rgb(0 0 6 / 30%);
+  }
+}

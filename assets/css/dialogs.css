@@ -1,0 +1,62 @@
+.dialog {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-dialog);
+  background: var(--dialog-bg);
+  color: var(--window-fg);
+  box-shadow: var(--shadow-dialog);
+  max-height: min(720px, calc(100% - 48px));
+}
+.dialog[open] { display: flex; flex-direction: column; animation: dialog-in 200ms var(--ease); }
+.dialog::backdrop { background: var(--scrim); animation: fade-in 200ms var(--ease); }
+.dialog .headerbar { background: transparent; box-shadow: none; }
+.dialog-body { flex: 1; overflow-y: auto; padding: 0 18px 18px; outline: none; }
+.dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  box-shadow: inset 0 1px var(--headerbar-shade);
+}
+
+.collection-dialog { width: min(640px, calc(100% - 24px)); }
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+}
+.collection-grid:empty { display: none; }
+.collection-grid .tile { height: 92px; position: relative; }
+.collection-grid .tile .remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  border-radius: 50%;
+  opacity: 0;
+}
+.collection-grid .tile:hover .remove,
+.collection-grid .tile:focus-within .remove { opacity: 1; }
+.collection-grid .tile .remove .ki { font-size: 14px; }
+
+.alert-dialog { width: min(372px, calc(100% - 24px)); }
+.alert-content { padding: 32px 24px 24px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.alert-responses { display: flex; gap: 12px; padding: 0 24px 24px; }
+.alert-responses .button { flex: 1; min-height: 44px; border-radius: 12px; }
+.alert-responses .button.destructive { background: var(--destructive-bg); color: var(--accent-fg); }
+
+.about-dialog { width: min(400px, calc(100% - 24px)); }
+.about-body { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-bottom: 30px; }
+.app-icon { margin-bottom: 12px; }
+.about-body .version-pill { margin: 6px 0 18px; padding: 3px 12px; font-size: 13px; }
+.about-body .boxed-list { align-self: stretch; text-align: start; }
+.about-text { align-self: stretch; text-align: start; margin-top: 18px; }
+.about-text .heading { margin: 12px 0 6px; }
+.about-text p { opacity: 0.8; }
+
+@media (max-width: 640px) {
+  .dialog-footer .headerbar-spacer { display: none; }
+  .dialog-footer .button { flex: 1; }
+}

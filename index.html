@@ -1,1 +1,209 @@
-<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=renderer content=webkit><meta http-equiv=X-UA-Compatible content="IE=Edge,chrome=1"><meta name=google value=notranslate><meta name=viewport content="width=device-width,initial-scale=1"><meta name=keywords content=remix-icon,icon,svg,icon-font,icon-pack><meta name=description content="Remix Icon is a set of open source neutral style system symbols elaborately crafted for designers and developers. All of the icons are free to use for both personal and commercial."><title>Remix Icon - Open source icon library</title><link rel="shortcut icon" href=/RemixIcon/favicon.ico><link href=/RemixIcon/static/css/app.0cfefc2e7b553ffdab0f562d0f5dc404.css rel=stylesheet></head><body><div id=app></div><script type=text/javascript src=/RemixIcon/static/js/manifest.d9d25978c46637f61546.js></script><script type=text/javascript src=/RemixIcon/static/js/vendor.da6df179256e9ab6854d.js></script><script type=text/javascript src=/RemixIcon/static/js/app.682d057f6556cdfcb60b.js></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KatachiIcons</title>
+  <meta name="description" content="Browse, search and download open-source system icons in Line and Fill styles.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="cdn/latest/katachiicons.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/base.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/controls.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/layout.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/grid.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/detail.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/dialogs.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/feedback.css?v=1.0.0">
+  <script src="data/icons.js?v=1.0.0" defer></script>
+  <script src="assets/js/config.js?v=1.0.0" defer></script>
+  <script src="assets/js/util.js?v=1.0.0" defer></script>
+  <script src="assets/js/icons.js?v=1.0.0" defer></script>
+  <script src="assets/js/sidebar.js?v=1.0.0" defer></script>
+  <script src="assets/js/grid.js?v=1.0.0" defer></script>
+  <script src="assets/js/detail.js?v=1.0.0" defer></script>
+  <script src="assets/js/downloads.js?v=1.0.0" defer></script>
+  <script src="assets/js/zip.js?v=1.0.0" defer></script>
+  <script src="assets/js/collection.js?v=1.0.0" defer></script>
+  <script src="assets/js/dialogs.js?v=1.0.0" defer></script>
+  <script src="assets/js/app.js?v=1.0.0" defer></script>
+</head>
+<body>
+  <div class="window" id="window">
+    <aside class="sidebar" id="sidebar" aria-label="Categories">
+      <header class="headerbar">
+        <h1 class="app-title">KatachiIcons <span class="version-pill" id="appVersion"></span></h1>
+      </header>
+      <nav class="sidebar-list" id="categories"></nav>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <main class="content">
+      <header class="headerbar">
+        <button class="button flat image-button sidebar-toggle" id="sidebarToggle" type="button" aria-label="Show categories" aria-controls="sidebar" aria-expanded="false">
+          <i class="ki ki-side-bar-line" aria-hidden="true"></i>
+        </button>
+        <label class="search-entry">
+          <i class="ki ki-search-line" aria-hidden="true"></i>
+          <input id="search" type="search" placeholder="Search icons" autocomplete="off" spellcheck="false" aria-label="Search icons">
+          <kbd class="search-hint" aria-hidden="true">/</kbd>
+        </label>
+        <span class="headerbar-spacer"></span>
+        <button class="button flat image-button" id="collectionButton" type="button" aria-label="Collection">
+          <i class="ki ki-bookmark-3-line" aria-hidden="true"></i>
+          <span class="badge" id="collectionBadge" hidden>0</span>
+        </button>
+        <div class="menu-anchor">
+          <button class="button flat image-button" id="menuButton" type="button" aria-label="Main menu" aria-haspopup="menu" aria-expanded="false">
+            <i class="ki ki-menu-line" aria-hidden="true"></i>
+          </button>
+          <div class="popover" id="mainMenu" role="menu" hidden>
+            <a class="menu-item" role="menuitem" id="fontBundleLink" href="https://github.com/LauraWebdev/KatachiIcons/releases/latest/download/katachiicons.zip">Download font bundle</a>
+            <a class="menu-item" role="menuitem" href="https://github.com/LauraWebdev/KatachiIcons/issues/new?template=icon-request.md" target="_blank" rel="noopener">Request an icon</a>
+            <a class="menu-item" role="menuitem" href="https://github.com/LauraWebdev/KatachiIcons/releases" target="_blank" rel="noopener">Release notes</a>
+            <a class="menu-item" role="menuitem" href="https://github.com/LauraWebdev/KatachiIcons" target="_blank" rel="noopener">Source code</a>
+            <hr class="menu-separator">
+            <button class="menu-item" role="menuitem" type="button" id="aboutButton">About KatachiIcons</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="scroller" id="scroller">
+        <div class="grid-view" id="gridView" aria-live="polite"></div>
+        <div class="status-page" id="loadingPage">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="dim-label">Loading icons</p>
+        </div>
+        <div class="status-page" id="emptySearchPage" hidden>
+          <i class="ki ki-search-line status-icon" aria-hidden="true"></i>
+          <h2 class="title-1">No results found</h2>
+          <p class="dim-label">Try a different search, or ask for this icon to be added.</p>
+          <a class="button pill" id="requestFromSearch" href="#" target="_blank" rel="noopener">Request an icon</a>
+        </div>
+        <div class="status-page" id="errorPage" hidden>
+          <i class="ki ki-error-warning-line status-icon" aria-hidden="true"></i>
+          <h2 class="title-1">Icons could not be loaded</h2>
+          <p class="dim-label">Check your connection, then reload the page.</p>
+          <button class="button pill suggested" type="button" id="reloadButton">Reload</button>
+        </div>
+        <button class="button osd circular back-to-top" id="backToTop" type="button" aria-label="Back to top" hidden>
+          <i class="ki ki-arrow-up-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </main>
+
+    <aside class="detail" id="detail" aria-label="Icon details" hidden>
+      <header class="headerbar">
+        <h2 class="headerbar-title" id="detailTitle">Icon</h2>
+        <button class="button flat image-button" id="detailClose" type="button" aria-label="Close details">
+          <i class="ki ki-close-line" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="detail-body">
+        <div class="preview" id="preview"></div>
+        <div class="linked variant-switch" role="group" aria-label="Variant" id="variantSwitch"></div>
+
+        <div class="boxed-list">
+          <div class="row">
+            <span class="row-title">Class</span>
+            <code class="row-value" id="detailClass"></code>
+            <button class="button flat image-button" id="copyClass" type="button" aria-label="Copy class name">
+              <i class="ki ki-file-copy-line" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="row">
+            <label class="row-title" for="sizeInput">Size</label>
+            <div class="spin-button">
+              <button class="button flat image-button" type="button" data-step="-8" aria-label="Smaller"><i class="ki ki-subtract-line" aria-hidden="true"></i></button>
+              <input id="sizeInput" type="number" min="12" max="512" step="8" value="24" inputmode="numeric">
+              <button class="button flat image-button" type="button" data-step="8" aria-label="Larger"><i class="ki ki-add-line" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="row">
+            <label class="row-title" for="colorInput">Color</label>
+            <span class="color-value" id="colorValue">Text color</span>
+            <input class="color-button" id="colorInput" type="color" value="#000000" aria-label="Pick icon color">
+            <button class="button flat image-button" id="colorReset" type="button" aria-label="Reset color" hidden>
+              <i class="ki ki-arrow-go-back-line" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="tag-list" id="tagList"></div>
+
+        <div class="detail-actions">
+          <button class="button pill suggested" id="copySvg" type="button">Copy SVG</button>
+          <div class="action-row">
+            <button class="button" id="downloadSvg" type="button"><i class="ki ki-download-2-line" aria-hidden="true"></i>SVG</button>
+            <button class="button" id="downloadPng" type="button"><i class="ki ki-image-line" aria-hidden="true"></i>PNG</button>
+          </div>
+          <button class="button" id="toggleCollection" type="button" aria-pressed="false"></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="dialog collection-dialog" id="collectionDialog" aria-labelledby="collectionTitle">
+    <header class="headerbar">
+      <h2 class="headerbar-title" id="collectionTitle">Collection</h2>
+      <button class="button flat image-button" type="button" data-close aria-label="Close">
+        <i class="ki ki-close-line" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="dialog-body" tabindex="-1" autofocus>
+      <div class="collection-grid" id="collectionGrid"></div>
+      <div class="status-page compact" id="collectionEmpty">
+        <i class="ki ki-bookmark-3-line status-icon" aria-hidden="true"></i>
+        <h3 class="title-2">Your collection is empty</h3>
+        <p class="dim-label">Add icons from their details to download them together, or import a collection you exported before.</p>
+      </div>
+    </div>
+    <footer class="dialog-footer">
+      <button class="button" id="importCollection" type="button"><i class="ki ki-upload-2-line" aria-hidden="true"></i>Import</button>
+      <button class="button" id="exportCollection" type="button"><i class="ki ki-download-2-line" aria-hidden="true"></i>Export</button>
+      <span class="headerbar-spacer"></span>
+      <button class="button destructive-flat" id="emptyCollection" type="button">Empty</button>
+      <button class="button suggested" id="downloadCollection" type="button">Download SVGs</button>
+      <input type="file" id="importFile" accept=".katachiicons,application/json" hidden>
+    </footer>
+  </dialog>
+
+  <dialog class="dialog alert-dialog" id="alertDialog" aria-labelledby="alertHeading" aria-describedby="alertBody">
+    <div class="alert-content">
+      <h2 class="title-2" id="alertHeading"></h2>
+      <p id="alertBody"></p>
+    </div>
+    <div class="alert-responses" id="alertResponses"></div>
+  </dialog>
+
+  <dialog class="dialog about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <header class="headerbar transparent">
+      <span class="headerbar-spacer"></span>
+      <button class="button flat image-button" type="button" data-close aria-label="Close">
+        <i class="ki ki-close-line" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="dialog-body about-body" tabindex="-1" autofocus>
+      <img class="app-icon" src="favicon.svg" alt="" width="96" height="96">
+      <h2 class="title-1" id="aboutTitle">KatachiIcons</h2>
+      <p class="dim-label">Laura Sofia Heimann</p>
+      <span class="version-pill" id="aboutVersion"></span>
+      <div class="boxed-list">
+        <a class="row link-row" href="https://github.com/LauraWebdev/KatachiIcons" target="_blank" rel="noopener"><span class="row-title">Source code</span><i class="ki ki-external-link-line" aria-hidden="true"></i></a>
+        <a class="row link-row" href="https://github.com/LauraWebdev/KatachiIcons/issues" target="_blank" rel="noopener"><span class="row-title">Report an issue</span><i class="ki ki-external-link-line" aria-hidden="true"></i></a>
+      </div>
+      <div class="about-text">
+        <h3 class="heading">Based on Remix Icon</h3>
+        <p>KatachiIcons is a fork of <a href="https://github.com/Remix-Design/RemixIcon" target="_blank" rel="noopener">Remix Icon</a> v4.8.0, created by <a href="https://remixicon.com" target="_blank" rel="noopener">Remix Design</a>. It is not affiliated with or endorsed by Remix Design.</p>
+        <h3 class="heading">License</h3>
+        <p>Released under the <a href="https://github.com/LauraWebdev/KatachiIcons/blob/master/License" target="_blank" rel="noopener">Apache License 2.0</a>.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-overlay" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" hidden></div>
+  </div>
+</body>
+</html>
