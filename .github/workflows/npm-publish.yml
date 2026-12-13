@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   build:
+    if: false # temporarily disabled
 
     runs-on: ubuntu-latest
 
